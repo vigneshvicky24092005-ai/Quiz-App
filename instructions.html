@@ -1,0 +1,67 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Instructions</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Exam Instructions</h1>
+
+    <div class="rules">
+
+        <p>✅ Total Questions : <b>10</b></p>
+
+        <p>✅ Each Question Carries : <b>1 Mark</b></p>
+
+        <p>✅ Total Marks : <b>10</b></p>
+
+        <p>✅ Time Duration : <b>30 Minutes</b></p>
+
+        <p>✅ No Negative Marking</p>
+
+        <p>✅ Do Not Refresh the Page During the Exam.</p>
+
+        <p>✅ The Exam Will Be Submitted Automatically When the Timer Ends.</p>
+
+    </div>
+
+    <button id="startExam">Start Exam</button>
+
+</div>
+
+<script>
+
+// Check whether the student has logged in
+const student = JSON.parse(localStorage.getItem("student"));
+
+if (!student) {
+    alert("Please login first.");
+    window.location.href = "index.html";
+}
+
+// Start Exam Button
+document.getElementById("startExam").addEventListener("click", function () {
+
+    // Clear previous answers
+    localStorage.removeItem("answers");
+    localStorage.removeItem("score");
+
+    // Set exam duration (30 minutes = 1800 seconds)
+    localStorage.setItem("timeLeft", 1800);
+
+    window.location.href = "exam.html";
+
+});
+
+</script>
+
+</body>
+</html>
+```

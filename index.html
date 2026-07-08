@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Examination System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Online Examination System</h1>
+
+    <form id="loginForm">
+
+        <label>Student Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Register Number</label>
+        <input type="text" id="regno" placeholder="Enter register number" required>
+
+        <button type="submit">Start Exam</button>
+
+    </form>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const student = {
+        name: document.getElementById("name").value,
+        regno: document.getElementById("regno").value
+    };
+
+    localStorage.setItem("student", JSON.stringify(student));
+
+    window.location.href = "instructions.html";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Result</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Exam Result</h1>
+
+    <div class="result">
+
+        <p><strong>Student Name:</strong> <span id="name"></span></p>
+
+        <p><strong>Register Number:</strong> <span id="regno"></span></p>
+
+        <p><strong>Total Questions:</strong> 10</p>
+
+        <p><strong>Correct Answers:</strong> <span id="score"></span></p>
+
+        <p><strong>Wrong Answers:</strong> <span id="wrong"></span></p>
+
+        <p><strong>Percentage:</strong> <span id="percentage"></span>%</p>
+
+        <h2 id="status"></h2>
+
+    </div>
+
+    <button onclick="restartExam()">Restart Exam</button>
+
+</div>
+
+<script>
+
+// Get Student Details
+const student = JSON.parse(localStorage.getItem("student"));
+
+const score = Number(localStorage.getItem("score"));
+
+const totalQuestions = 10;
+
+const wrong = totalQuestions - score;
+
+const percentage = (score / totalQuestions) * 100;
+
+// Display Student Details
+document.getElementById("name").textContent = student.name;
+document.getElementById("regno").textContent = student.regno;
+document.getElementById("score").textContent = score;
+document.getElementById("wrong").textContent = wrong;
+document.getElementById("percentage").textContent = percentage;
+
+// Pass / Fail
+const status = document.getElementById("status");
+
+if (percentage >= 50) {
+    status.innerHTML = "PASS ✅";
+    status.className = "pass";
+} else {
+    status.innerHTML = "FAIL ❌";
+    status.className = "fail";
+}
+
+// Restart Exam
+function restartExam() {
+
+    localStorage.removeItem("answers");
+    localStorage.removeItem("score");
+    localStorage.removeItem("timeLeft");
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
+
